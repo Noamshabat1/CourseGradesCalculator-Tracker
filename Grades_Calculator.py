@@ -143,15 +143,19 @@ def display_info(student):
 
 
 def main():
+    # Add the all of your courses here!
     Courses_list = [
         # CS Courses:
         Course("Introduction To Computer Science", 7, 100, "CS"),
+        # add here ..
 
         # Math Courses:
         Course("Infinitesimal Calculus 1", 7, 82, "Math"),
+        # add here ..
 
         # Corner Stone Courses:
         Course("Sex With Elephants", 2, 100, "Corner Stone"),
+        # add here ..
     ]
 
     student = Student("Noam Shabat", Courses_list)
