@@ -44,6 +44,7 @@ SECURITY_HEADERS = {
 
 class Server(ThreadingHTTPServer):
     daemon_threads = True
+    request_queue_size = 64  # a page opens many connections at once
     # On Windows, reusing an address would let two copies of the app share one port.
     allow_reuse_address = sys.platform != "win32"
 
@@ -59,6 +60,8 @@ class Server(ThreadingHTTPServer):
 class RequestHandler(BaseHTTPRequestHandler):
     server: Server
     protocol_version = "HTTP/1.1"
+    wbufsize = -1  # send the headers and the body together
+    disable_nagle_algorithm = True
 
     def do_GET(self) -> None:
         self._answer("GET")

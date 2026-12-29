@@ -7,11 +7,12 @@ webkit instead, and GRADES_TEST_BROWSER points to a browser that is already inst
 import json
 import os
 import threading
+import time
 
 import pytest
 
 from grades_tracker.tracker import Tracker
-from grades_tracker.web.server import start_server
+from grades_tracker.web.server import RequestHandler, start_server
 
 pytestmark = pytest.mark.browser
 playwright_api = pytest.importorskip("playwright.sync_api")
@@ -236,3 +237,23 @@ def test_keyboard_only(sample):
     expect(sample.get_by_role("dialog")).to_be_visible()
     sample.keyboard.press("Escape")
     expect(sample.get_by_role("dialog")).to_have_count(0)
+
+
+def test_nothing_moves_after_it_appears(browser, server, monkeypatch):
+    """Text must not change size, and move the buttons, when the fonts arrive late."""
+    send_file = RequestHandler._send_file
+
+    def send_fonts_late(handler, path):
+        if path.endswith(".woff2"):
+            time.sleep(0.4)
+        send_file(handler, path)
+
+    monkeypatch.setattr(RequestHandler, "_send_file", send_fonts_late)
+    page = browser.new_page()
+    page.goto(server.address, wait_until="commit")
+    button = page.get_by_role("button", name="Look around with sample courses")
+    button.wait_for()
+    first = button.bounding_box()
+    page.wait_for_timeout(1200)
+    assert button.bounding_box() == first
+    page.close()

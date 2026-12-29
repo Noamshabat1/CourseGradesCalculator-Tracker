@@ -118,6 +118,11 @@ function App({ firstState }) {
   `;
 }
 
+/** Wait for the fonts, so that no text changes size after it appears. */
+const fontsReady = Promise.all(
+  [400, 600].map((weight) => document.fonts.load(`${weight} 1em "IBM Plex Sans"`, "Aא")),
+).catch(() => {}); // without them the computer's own font is used
+
 const firstState = await api.state();
-await useLanguage(firstState.preferences.language);
+await Promise.all([useLanguage(firstState.preferences.language), fontsReady]);
 render(html`<${App} firstState=${firstState} />`, document.getElementById("app"));
