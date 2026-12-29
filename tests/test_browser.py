@@ -1,7 +1,7 @@
 """The app as a person uses it, in a real browser: python -m pytest -m browser
 
-Needs `python -m playwright install chromium` once. GRADES_TEST_BROWSER can point to
-another Chromium.
+Needs `python -m playwright install chromium` once. GRADES_TEST_ENGINE picks firefox or
+webkit instead, and GRADES_TEST_BROWSER points to a browser that is already installed.
 """
 
 import json
@@ -19,14 +19,13 @@ expect = playwright_api.expect
 
 
 @pytest.fixture(scope="module")
-def chromium():
+def browser():
     with playwright_api.sync_playwright() as playwright:
+        engine = getattr(playwright, os.environ.get("GRADES_TEST_ENGINE", "chromium"))
         path = os.environ.get("GRADES_TEST_BROWSER")
-        browser = playwright.chromium.launch(
-            executable_path=path, args=["--no-sandbox"] if path else []
-        )
-        yield browser
-        browser.close()
+        opened = engine.launch(executable_path=path, args=["--no-sandbox"] if path else [])
+        yield opened
+        opened.close()
 
 
 @pytest.fixture
@@ -39,9 +38,9 @@ def server(tmp_path):
 
 
 @pytest.fixture
-def page(chromium, server):
+def page(browser, server):
     """A page that fails the test if the browser reports any error."""
-    context = chromium.new_context(viewport={"width": 1280, "height": 800})
+    context = browser.new_context(viewport={"width": 1280, "height": 800})
     opened = context.new_page()
     errors = []
     opened.on("pageerror", lambda error: errors.append(str(error)))
@@ -218,10 +217,10 @@ def test_hebrew_runs_right_to_left(page):
 
 @pytest.mark.parametrize("width", [390, 768, 1280])
 @pytest.mark.parametrize("language", ["en", "he"])
-def test_nothing_spills_over_the_edge(server, chromium, width, language):
+def test_nothing_spills_over_the_edge(server, browser, width, language):
     server.tracker.save_preferences({"language": language})
     server.tracker.load_sample()
-    page = chromium.new_page(viewport={"width": width, "height": 800})
+    page = browser.new_page(viewport={"width": width, "height": 800})
     for screen in ("overview", "courses", "planner", "settings"):
         page.goto(f"{server.address}/#{screen}")
         page.wait_for_selector(".block")
