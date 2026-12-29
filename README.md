@@ -1,89 +1,117 @@
-# CourseGradesCalculator-Tracker
+# Course Grades Tracker
 
-An interactive Python application designed to manage student courses, calculate average grades, and display course information. Features include adding, removing, updating, and sorting courses with an intuitive command-line interface.
+A private grade book for students. It works out your average by your university's rules, tells you what you need on the next exam, and shows how far your degree has come.
 
-## Table of Contents
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Commands](#commands)
-- [Example](#example)
-- [Contributing](#contributing)
-- [License](#license)
+It runs on your own computer, in English and Hebrew, and needs only Python.
 
-## Features
-- **Add Courses**: Easily add new courses with name, points, grade, and type.
-- **Remove Courses**: Remove courses by name.
-- **Update Courses**: Update the details of existing courses.
-- **Display Information**: View a sorted and filtered list of courses with detailed information.
-- **Calculate Averages**: Automatically calculate the average grade based on course points and grades.
+![The overview: the average, the average by semester, the areas of the degree and the grades still needed](docs/images/overview.png)
 
-## Installation
-1. **Clone the Repository**:
-    ```sh
-    git clone https://github.com/Noamshabat1/CourseGradesCalculator-Tracker.git
-    cd CourseGradesCalculator-Tracker
-    ```
-2. **Create and Activate Virtual Environment**:
-    ```sh
-    python -m venv venv
-    source venv/bin/activate   # On Windows, use `venv\Scripts\activate`
-    ```
-3. **Install Dependencies**:
-    ```sh
-    pip install -r requirements.txt
-    ```
+*Every picture here shows the sample student that comes with the app, not a real person.*
 
-## Usage
-Run the application with:
+## Start
+
+You need [Python](https://www.python.org/downloads/) 3.10 or newer. There is nothing else to install.
+
 ```sh
-python Grades_Calculator.py
-```
-Follow the on-screen prompts to interact with the application.
-
-## Commands
-- **Add Course**: Add a new course by providing its details.
-- **Remove Course**: Remove an existing course by its name.
-- **Update Course**: Update the details of an existing course.
-- **Display Info**: Display sorted and/or filtered course information.
-- **Exit**: Exit the application.
-
-## Example
-``` sh
-Enter command (add, remove, update, display, exit): add
-Enter course name: Introduction to AI
-Enter course points: 5
-Enter course grade: 90
-Enter course type: CS
-Course added successfully.
-
-Enter command (add, remove, update, display, exit): display
-Sort by (name, points, grade, type): grade
-Filter by (type or leave blank): CS
-+----------------------+--------+-------+------+
-|        Course        | Points | Grade | Type |
-+----------------------+--------+-------+------+
-|Software Engineering  |   4    |  90   |  CS  |
-|Cryptography          |   4    |  93   |  CS  |
-|Introduction to AI    |   5    |  84   |  CS  |
-+----------------------+--------+-------+------+
-Your total number of courses is: 3
-Your total Points are: 13
-Your average grade is: 89
+git clone https://github.com/Noamshabat1/CourseGradesCalculator-Tracker.git
+cd CourseGradesCalculator-Tracker
+python start.py
 ```
 
-## Contributing
-Contributions are welcome! Please fork the repository and submit pull requests for any enhancements, bug fixes, or new features.
+The app opens in your browser. To look around first, choose **Look around with sample courses**.
 
-1. **Fork the Repository**
-2. **Create a Feature Branch** (\`git checkout -b feature/NewFeature\`)
-3. **Commit Your Changes** (\`git commit -m 'Add new feature'\`)
-4. **Push to the Branch** (\`git push origin feature/NewFeature\`)
-5. **Open a Pull Request**
+On Windows, `py start.py` works too. On a Mac, use `python3 start.py`.
+
+## What it does
+
+- **Your average, worked out right.** Weighted by points, exact to the last digit. Repeated courses, passes, exemptions, failed courses and extra courses each count the way your university counts them.
+- **What you need on the exam.** Split a course into its parts, such as an exam, exercises and a project, and see the grade you need for each result. Parts that count only if they help (magen) and parts you must pass are supported.
+- **What it takes to reach your goal.** Set the average you want to finish with and see what you need in the points that are left.
+- **What if.** Try grades without saving them, and see which retake would raise your average the most.
+- **Your degree.** Points done and still needed in each area, and the average semester by semester.
+- **Quick to fill.** Paste a table from a spreadsheet or your university's website, in English or Hebrew. You see what was understood before anything is added.
+- **Yours to keep.** Save a backup, a CSV table or a printed list whenever you like.
+
+| What the exam needs | Trying other grades |
+| --- | --- |
+| ![A course split into an exam, exercises and a project, with the exam grade needed for each result](docs/images/course.png) | ![The planner: a target average, grades to try and the retakes that help most](docs/images/planner.png) |
+
+In Hebrew, the whole app runs from right to left. This is the dark look:
+
+![The overview in Hebrew, in dark colors](docs/images/hebrew-dark.png)
+
+## How the average is worked out
+
+The rules it starts with are those of the Hebrew University of Jerusalem, from its [Teaching and Learning Regulations of 2023](https://studentsadmin.huji.ac.il/sites/default/files/minhalt/files/takanon2023english.pdf):
+
+| Rule | Section |
+| --- | --- |
+| Each grade weighs by the points of its course | 9.1.1 |
+| When a course is repeated, the last grade counts, even if it's lower | 9.1.1, 10.3 |
+| A grade of 60 passes | 11.1.1 |
+| "Fail" without a number counts as 54 | 9.1.2.2 |
+| Passes, exemptions and extra courses stay out of the average | 9.2 |
+
+Studying somewhere else? Change the passing grade, how repeated courses count and the rest under **Settings**. This is your own calculation, not an official record, so your university's grade sheet has the last word.
+
+## From the command line
+
+Everything works without the browser too:
+
+```sh
+python start.py add "Linear Algebra" --points 6 --grade 84 --category Math
+python start.py list --sort grade
+python start.py summary
+python start.py goal 88 --points 120
+python start.py import courses.csv
+python start.py export backup.json
+```
+
+`python start.py --help` lists every command. After `python -m pip install .` the command is simply `grades`.
+
+## Where your grades are
+
+They are saved in one file in your own user folder, never in this project's folder, so they can't end up on GitHub by accident. **Settings** shows the exact place. The app answers only to your own computer, and sends nothing anywhere.
+
+## How it's built
+
+```text
+start.py                     starts the app
+src/grades_tracker/
+    core/                    the rules and the sums, with no files or screens in them
+    storage/                 saves the grade book in SQLite
+    transfer/                pasted tables, CSV files and backups
+    tracker.py               everything the app can do; both ways in use it
+    cli.py                   the command line
+    web/                     a small local server, and the page in web/static
+tests/
+```
+
+All the sums live in `core`. The browser asks for results and never works out a grade itself, so there is one set of rules, tested in one place.
+
+Adding to it rarely means changing what's there:
+
+| To add | Do this |
+| --- | --- |
+| Another university | add an entry to `PRESETS` in `core/rules.py` |
+| Another way to count repeated courses | add a function to `REPEAT_POLICIES` in `core/rules.py` |
+| A column heading that imports should know | add it to `HEADINGS` in `transfer/table_import.py` |
+| A language | add a file in `web/static/locales` and a line in `i18n.js` |
+| A question the browser can ask | add a function with `@route` in `web/api.py` |
+
+The server is Python's own, the database is SQLite, and the page uses [Preact](https://preactjs.com) and [htm](https://github.com/developit/htm), which are included. There is no build step.
+
+## Tests
+
+```sh
+python -m pip install -e ".[dev]"
+python -m pytest                              # rules, saving, importing, server, commands
+python -m playwright install chromium         # once
+python -m pytest -m browser                   # the app in a real browser
+```
+
+GitHub runs them on Windows, macOS and Linux after every change.
 
 ## License
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
----
-
-Developed with ❤️ by [Noam Shabat](https://github.com/Noamshabat1)
+[MIT](LICENSE), by [Noam Shabat](https://github.com/Noamshabat1). The included [IBM Plex Sans](src/grades_tracker/web/static/fonts/LICENSE.txt) font and [Preact and htm](src/grades_tracker/web/static/vendor/LICENSES.txt) keep their own licenses.
