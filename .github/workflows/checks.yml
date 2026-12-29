@@ -2,6 +2,7 @@ name: Checks
 
 on:
   push:
+    branches: [main]  # so a version on two branches isn't checked twice
   pull_request:
 
 permissions:
