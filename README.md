@@ -56,7 +56,7 @@ Studying somewhere else? Change the passing grade, how repeated courses count an
 
 ## From the command line
 
-Everything works without the browser too:
+Courses, averages, goals and files work without the browser too:
 
 ```sh
 python start.py add "Linear Algebra" --points 6 --grade 84 --category Math
