@@ -1,0 +1,472 @@
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--hover);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.button.main {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.main:hover:enabled {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.button.dangerous {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.button.plain {
+  border-color: transparent;
+  background: none;
+}
+
+.button.plain:hover {
+  background: var(--hover);
+}
+
+.button.icon {
+  width: 38px;
+  padding: 0;
+  flex: none;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.icon-image {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+/* Form fields */
+
+.field {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+}
+
+.field > .label {
+  font-size: var(--small);
+  color: var(--muted);
+}
+
+.input {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.input:focus-visible {
+  outline-offset: -1px;
+}
+
+.input::placeholder {
+  color: var(--muted);
+}
+
+.input.wrong {
+  border-color: var(--danger);
+}
+
+.input.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+[dir="rtl"] .input.numeric {
+  text-align: right;
+}
+
+select.input {
+  appearance: none;
+  padding-inline-end: 32px;
+  background: var(--surface) var(--chevron) no-repeat right 10px center / 14px;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237b8a82' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+}
+
+[dir="rtl"] select.input {
+  background-position: left 10px center;
+}
+
+.problem {
+  min-height: 1.5em;
+  font-size: var(--small);
+  color: var(--danger);
+}
+
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--accent);
+  vertical-align: -3px;
+}
+
+.button:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Tables */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  text-align: start;
+  vertical-align: top;
+}
+
+.table.centered td,
+.table .progress-cell {
+  vertical-align: middle;
+}
+
+.scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table th.number,
+.table td.number {
+  text-align: end;
+}
+
+.table thead th {
+  font-size: var(--small);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.table tbody td,
+.table tbody th {
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+}
+
+.table .row {
+  cursor: pointer;
+}
+
+.table .row:hover {
+  background: var(--hover);
+}
+
+.table .row:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.row-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.row-button:focus-visible {
+  outline: none;
+}
+
+.sort {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.sort:hover,
+.sort[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.sort[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Blocks */
+
+.block {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: clip;
+}
+
+.block-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 18px 20px 10px;
+}
+
+.block-body {
+  padding: 0 20px 20px;
+}
+
+.block .table th:first-child,
+.block .table td:first-child {
+  padding-inline-start: 20px;
+}
+
+.block .table th:last-child,
+.block .table td:last-child {
+  padding-inline-end: 20px;
+}
+
+.meter {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+/* The course panel and the paste window */
+
+dialog {
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+dialog::backdrop {
+  background: rgb(10 20 15 / 45%);
+}
+
+.panel {
+  width: min(560px, 100vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  margin-inline-start: auto;
+}
+
+.window {
+  width: min(860px, calc(100vw - 32px));
+  height: min(760px, calc(100dvh - 32px));
+  border-radius: 12px;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sheet-head,
+.sheet-foot {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  flex: none;
+}
+
+.sheet-head {
+  border-bottom: 1px solid var(--line);
+}
+
+.sheet-foot {
+  border-top: 1px solid var(--line);
+  min-height: 68px;
+}
+
+.sheet-body {
+  flex: 1;
+  overflow: auto;
+  padding: 20px 24px 28px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--field-line) transparent;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* Messages */
+
+.toast {
+  position: fixed;
+  inset-block-end: 24px;
+  inset-inline: 16px;
+  z-index: 10;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  margin-inline: auto;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--page);
+  box-shadow: var(--shadow);
+}
+
+.toast .link {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* Chart */
+
+.chart {
+  position: relative;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.chart text {
+  fill: var(--muted);
+  font-size: var(--small);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart .grid {
+  stroke: var(--line);
+}
+
+.chart .cursor {
+  stroke: var(--field-line);
+}
+
+.chart .overall {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart .overall-dot {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.chart .semester-dot {
+  fill: var(--field-line);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: var(--small);
+  color: var(--muted);
+}
+
+.legend span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.key-line {
+  width: 16px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.key-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--field-line);
+}
+
+.tip {
+  position: absolute;
+  inset-block-start: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--small);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow);
+}
+
+.tip strong {
+  font-variant-numeric: tabular-nums;
+}

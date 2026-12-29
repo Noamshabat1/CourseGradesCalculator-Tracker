@@ -51,6 +51,7 @@ class Totals:
 @dataclass(frozen=True)
 class TermTotals:
     term: Term
+    finished: bool  # whether any course in it has ended
     in_term: Totals
     until_now: Totals
 
@@ -85,14 +86,17 @@ class Gradebook:
         return add_up(self.standings)
 
     def by_term(self) -> list[TermTotals]:
-        """Each semester's own average, and the overall one as it stood by its end."""
+        """Each semester's own average as it counts today, and the overall one by its end."""
         rows = []
         for term in sorted({course.term for course in self.courses}):
             until_now = Gradebook((c for c in self.courses if c.term <= term), self.rules)
             rows.append(
                 TermTotals(
                     term=term,
-                    in_term=add_up(s for s in until_now.standings if s.course.term == term),
+                    finished=any(
+                        c.term == term and c.result is not Result.PENDING for c in self.courses
+                    ),
+                    in_term=add_up(s for s in self.standings if s.course.term == term),
                     until_now=until_now.totals,
                 )
             )

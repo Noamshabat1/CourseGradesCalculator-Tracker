@@ -45,6 +45,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
         return int(options.run(Tracker(folder), options) or 0)
     except InvalidInput as problem:
         print(problem, file=sys.stderr)
+    except BrokenPipeError:  # the reader, such as `head`, had enough
+        sys.stderr.close()
+        return 0
     except (OSError, UnicodeDecodeError) as problem:
         print(f"That file can't be used: {problem}", file=sys.stderr)
     return 1
@@ -113,7 +116,7 @@ def summary(tracker: Tracker, _options: argparse.Namespace) -> None:
                 str(row.until_now.average or ""),
             ]
             for row in book.by_term()
-            if row.in_term.average is not None
+            if row.finished
         ],
     )
     names = {c.id: c for c in degree.categories}

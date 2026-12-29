@@ -115,7 +115,9 @@ def test_each_semester_and_the_average_so_far():
         course("B", 4, 90, year=1, semester=Semester.B),
         course("A", 4, 100, year=2, semester=Semester.A),
     ).by_term()
-    assert [row.in_term.average for row in rows] == [D("80.00"), D("90.00"), D("100.00")]
+    assert [row.in_term.average for row in rows] == [None, D("90.00"), D("100.00")], (
+        "a replaced course is out"
+    )
     # The retake replaces 80 only from the semester it was taken in.
     assert [row.until_now.average for row in rows] == [D("80.00"), D("85.00"), D("95.00")]
 
