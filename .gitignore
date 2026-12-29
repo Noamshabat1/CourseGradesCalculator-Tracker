@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+
+# A grade book is private: keep it out of the repository.
+*.db
+grades-*.json

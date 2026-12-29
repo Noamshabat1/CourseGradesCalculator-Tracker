@@ -1,0 +1,38 @@
+{
+  "degree": {
+    "name": { "en": "B.A. in Economics and Psychology (sample)", "he": "תואר ראשון בכלכלה ובפסיכולוגיה (דוגמה)" },
+    "total_points": 120,
+    "target_average": 88,
+    "categories": [
+      { "id": "eco", "name": { "en": "Economics", "he": "כלכלה" }, "required_points": 54 },
+      { "id": "psy", "name": { "en": "Psychology", "he": "פסיכולוגיה" }, "required_points": 54 },
+      { "id": "gen", "name": { "en": "General studies", "he": "אבני פינה" }, "required_points": 12 }
+    ]
+  },
+  "courses": [
+    { "name": { "en": "Principles of Economics", "he": "עקרונות הכלכלה" }, "category": "eco", "points": 6, "year": 1, "semester": "A", "result": "grade", "grade": 84 },
+    { "name": { "en": "Mathematics for Economists", "he": "מתמטיקה לכלכלנים" }, "category": "eco", "points": 5, "year": 1, "semester": "A", "result": "grade", "grade": 71 },
+    { "name": { "en": "Introduction to Psychology", "he": "מבוא לפסיכולוגיה" }, "category": "psy", "points": 6, "year": 1, "semester": "A", "result": "grade", "grade": 90 },
+    { "name": { "en": "Statistics 1", "he": "סטטיסטיקה 1" }, "category": "psy", "points": 4, "year": 1, "semester": "A", "result": "grade", "grade": 68 },
+    { "name": { "en": "Microeconomics", "he": "מיקרו כלכלה" }, "category": "eco", "points": 6, "year": 1, "semester": "B", "result": "grade", "grade": 79 },
+    { "name": { "en": "Statistics 2", "he": "סטטיסטיקה 2" }, "category": "psy", "points": 4, "year": 1, "semester": "B", "result": "grade", "grade": 82 },
+    { "name": { "en": "Developmental Psychology", "he": "פסיכולוגיה התפתחותית" }, "category": "psy", "points": 4, "year": 1, "semester": "B", "result": "grade", "grade": 93 },
+    { "name": { "en": "Academic Writing", "he": "כתיבה אקדמית" }, "category": "gen", "points": 2, "year": 1, "semester": "B", "result": "pass" },
+    { "name": { "en": "Statistics 1", "he": "סטטיסטיקה 1" }, "category": "psy", "points": 4, "year": 2, "semester": "A", "result": "grade", "grade": 86 },
+    { "name": { "en": "Macroeconomics", "he": "מאקרו כלכלה" }, "category": "eco", "points": 6, "year": 2, "semester": "A", "result": "grade", "grade": 88 },
+    { "name": { "en": "Cognitive Psychology", "he": "פסיכולוגיה קוגניטיבית" }, "category": "psy", "points": 4, "year": 2, "semester": "A", "result": "grade", "grade": 95 },
+    { "name": { "en": "Game Theory", "he": "תורת המשחקים" }, "category": "eco", "points": 4, "year": 2, "semester": "A", "result": "grade", "grade": 91 },
+    { "name": { "en": "Econometrics", "he": "אקונומטריקה" }, "category": "eco", "points": 6, "year": 2, "semester": "B", "result": "pending", "expected": 85,
+      "parts": [
+        { "name": { "en": "Final exam", "he": "מבחן סופי" }, "weight": 70, "must_pass": true },
+        { "name": { "en": "Exercises", "he": "תרגילים" }, "weight": 20, "grade": 94, "only_if_helps": true },
+        { "name": { "en": "Project", "he": "פרויקט" }, "weight": 30, "grade": 88 }
+      ] },
+    { "name": { "en": "Social Psychology", "he": "פסיכולוגיה חברתית" }, "category": "psy", "points": 4, "year": 2, "semester": "B", "result": "pending", "expected": 92,
+      "parts": [
+        { "name": { "en": "Final paper", "he": "עבודה מסכמת" }, "weight": 60 },
+        { "name": { "en": "Midterm", "he": "בוחן אמצע" }, "weight": 40, "grade": 91 }
+      ] },
+    { "name": { "en": "History of Jazz", "he": "תולדות הג'אז" }, "category": "gen", "points": 2, "year": 2, "semester": "B", "result": "pending" }
+  ]
+}
