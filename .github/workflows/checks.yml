@@ -7,6 +7,11 @@ on:
 permissions:
   contents: read
 
+# A newer push replaces the checks still running for the one before it.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   code:
     runs-on: ubuntu-latest
