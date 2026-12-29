@@ -78,15 +78,13 @@ class RequestHandler(BaseHTTPRequestHandler):
     def _answer(self, method: str) -> None:
         path = self.path.partition("?")[0]
         if not self._is_from_this_app(method):
-            self.close_connection = True
-            self._send_json({"code": "forbidden"}, HTTPStatus.FORBIDDEN)
+            self._refuse("forbidden", HTTPStatus.FORBIDDEN)
         elif path.startswith("/api/"):
             self._answer_api(method, path)
         elif method == "GET":
             self._send_file(path)
         else:
-            self.close_connection = True
-            self._send_json({"code": "not_found"}, HTTPStatus.NOT_FOUND)
+            self._refuse("not_found", HTTPStatus.NOT_FOUND)
 
     def _is_from_this_app(self, method: str) -> bool:
         """Keep other websites out, even ones that point their own name at this computer."""
@@ -127,11 +125,27 @@ class RequestHandler(BaseHTTPRequestHandler):
                 self._send_json(answer)
 
     def _read_body(self) -> Any:
-        length = int(self.headers.get("Content-Length") or 0)
+        length = self._body_length()
         if length > LARGEST_BODY:
+            self._skip_body()
             self.close_connection = True
             raise InvalidInput("too_many", "characters", max=LARGEST_BODY)
         return json.loads(self.rfile.read(length)) if length else None
+
+    def _body_length(self) -> int:
+        length = self.headers.get("Content-Length", "")
+        return int(length) if length.isdecimal() else 0
+
+    def _skip_body(self) -> None:
+        """Closing while the body is still arriving can lose the answer, mostly on Windows."""
+        left = min(self._body_length(), 4 * LARGEST_BODY)
+        while left > 0 and (part := self.rfile.read(min(left, 65_536))):
+            left -= len(part)
+
+    def _refuse(self, code: str, status: HTTPStatus) -> None:
+        self._skip_body()
+        self.close_connection = True
+        self._send_json({"code": code}, status)
 
     def _send_file(self, path: str) -> None:
         file = (STATIC / path.lstrip("/")).resolve()

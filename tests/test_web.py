@@ -2,7 +2,9 @@
 
 import http.client
 import json
+import socket
 import threading
+import time
 
 import pytest
 
@@ -113,6 +115,27 @@ def test_other_websites_are_refused(call, tracker, method, headers):
     status, _ = call(method, "/api/sample" if method == "POST" else "/api/state", {}, headers)
     assert status == 403
     assert tracker.store.courses() == []
+
+
+@pytest.mark.parametrize(
+    ("path", "content_type", "length", "status"),
+    [
+        ("/api/sample", "text/plain", 200_000, 403),
+        ("/nothing", "application/json", 200_000, 404),
+        ("/api/sample", "application/json", 5_200_000, 400),
+    ],
+)
+def test_a_refusal_arrives_even_when_the_body_is_slow(server, path, content_type, length, status):
+    with socket.create_connection(("127.0.0.1", server.server_port), timeout=10) as connection:
+        head = (
+            f"POST {path} HTTP/1.1\r\nHost: 127.0.0.1:{server.server_port}\r\n"
+            f"Content-Type: {content_type}\r\nContent-Length: {length}\r\n\r\n"
+        )
+        connection.sendall(head.encode())
+        for _ in range(4):
+            time.sleep(0.05)
+            connection.sendall(b" " * (length // 4))
+        assert connection.recv(100).startswith(f"HTTP/1.1 {status} ".encode())
 
 
 @pytest.mark.parametrize(
