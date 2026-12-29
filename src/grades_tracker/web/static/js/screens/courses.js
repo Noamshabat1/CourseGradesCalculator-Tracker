@@ -46,10 +46,11 @@ export function Courses({ app }) {
         <${Button} onClick=${app.openPaste}>${t("paste_table")}<//>
       </div>
     </div>
-    <p class="on-paper">
-      ${degree.name && html`<bdi>${degree.name}</bdi><br />`}${t("average")}: <strong>${app.state.totals.average ?? t("no_average")}</strong>.
-      ${pointsText(app.state)}.
-    </p>
+    <div class="on-paper">
+      <p><bdi>${degree.name}</bdi></p>
+      <p>${t("average")}: <strong>${app.state.totals.average ?? t("no_average")}</strong></p>
+      <p>${pointsText(app.state)}</p>
+    </div>
     <div class="tools">
       <${Input} label=${t("search")} hideLabel placeholder=${t("search")} type="search" value=${search} onChange=${setSearch} />
       ${degree.categories.length > 0 &&

@@ -257,3 +257,11 @@ def test_nothing_moves_after_it_appears(browser, server, monkeypatch):
     page.wait_for_timeout(1200)
     assert button.bounding_box() == first
     page.close()
+
+
+def test_a_printed_list_has_the_average_and_no_buttons(sample):
+    go(sample, "Courses")
+    sample.emulate_media(media="print")
+    expect(sample.locator(".on-paper")).to_contain_text("Average: 85.49")
+    expect(sample.locator(".on-paper")).to_contain_text("51 of 120 points done")
+    expect(sample.get_by_role("button", name="Paste a table")).to_be_hidden()
