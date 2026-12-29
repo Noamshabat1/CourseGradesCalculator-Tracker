@@ -154,13 +154,13 @@ def import_file(tracker: Tracker, options: argparse.Namespace) -> None:
     text = options.file.read_text(encoding="utf-8-sig")
     if options.file.suffix.lower() == ".json":
         tracker.restore(_json(text))
-        print(f"Restored {len(tracker.store.courses())} courses.")
+        print(f"Courses restored: {len(tracker.store.courses())}.")
         return
     rows = tracker.read_table(text)
     new = [row.data for row, known in rows if not known and not row.problem]
     if new:
         tracker.add_courses(new)
-    print(f"Added {len(new)} courses. {sum(known for _, known in rows)} were already there.")
+    print(f"Courses added: {len(new)}. Already there: {sum(known for _, known in rows)}.")
     for row, _ in rows:
         if row.problem:
             print(f"Left out {row.data['name']}. {row.problem}")

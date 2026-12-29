@@ -59,8 +59,8 @@ def test_files_go_out_and_come_back(grades, tmp_path):
     assert len(json.loads(backup.read_text(encoding="utf-8"))["courses"]) == 15
     assert grades("clear")[0] == 1, "clearing needs --yes"
     grades("clear", "--yes")
-    assert grades("import", table)[1].startswith("Added 15 courses.")
-    assert grades("import", table)[1].startswith("Added 0 courses. 15 were already there.")
+    assert grades("import", table)[1].startswith("Courses added: 15.")
+    assert grades("import", table)[1].startswith("Courses added: 0. Already there: 15.")
     grades("import", backup)
     assert grades("summary")[1].startswith("Average: 85.49")
     assert "Game Theory" in before
