@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from grades_tracker.core.errors import InvalidInput, NotFound
-from grades_tracker.tracker import Tracker
+from grades_tracker.tracker import LANGUAGES, Tracker
 from grades_tracker.web import api
 
 HOST = "127.0.0.1"
@@ -160,7 +160,7 @@ class RequestHandler(BaseHTTPRequestHandler):
     def _page(self) -> str:
         """The page starts in the right language and colors, so nothing jumps while it loads."""
         chosen = self.server.tracker.preferences()
-        direction = "rtl" if chosen["language"] == "he" else "ltr"
+        direction = LANGUAGES[chosen["language"]]
         page = (STATIC / "index.html").read_text(encoding="utf-8")
         return (
             page.replace("{language}", chosen["language"])

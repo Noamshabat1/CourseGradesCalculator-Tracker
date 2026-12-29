@@ -2,6 +2,7 @@
 
 To support another university, add an entry to PRESETS.
 To support a new way of treating repeated courses, add one to REPEAT_POLICIES.
+Their names on screen are preset_<name> and repeated_<name> in web/static/locales.
 """
 
 from __future__ import annotations

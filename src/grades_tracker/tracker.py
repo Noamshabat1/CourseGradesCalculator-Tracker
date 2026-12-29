@@ -19,7 +19,8 @@ from grades_tracker.transfer import backup
 from grades_tracker.transfer.csv_export import to_csv
 from grades_tracker.transfer.table_import import ImportedRow, read_table
 
-PREFERENCES = {"language": ("en", "he"), "theme": ("system", "light", "dark")}
+LANGUAGES = {"en": "ltr", "he": "rtl"}  # and the side each one is read from
+PREFERENCES = {"language": tuple(LANGUAGES), "theme": ("system", "light", "dark")}
 
 
 class Tracker:

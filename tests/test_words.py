@@ -11,6 +11,7 @@ from grades_tracker.core.errors import MESSAGES
 from grades_tracker.core.models import Result, Semester
 from grades_tracker.core.planning import GoalStatus
 from grades_tracker.core.rules import PRESETS, REPEAT_POLICIES
+from grades_tracker.tracker import LANGUAGES
 
 STATIC = Path(grades_tracker.__file__).parent / "web" / "static"
 WORDS = {
@@ -26,7 +27,9 @@ def blanks(text):
 
 
 def test_languages_have_the_same_words():
-    assert set(WORDS) == {"en", "he"}
+    on_page = re.findall(r'(\w+): \{ name: "[^"]+", dir: "(\w+)" \}', SCRIPTS)
+    assert dict(on_page) == LANGUAGES
+    assert set(WORDS) == set(LANGUAGES)
     assert WORDS["en"].keys() == WORDS["he"].keys()
 
 

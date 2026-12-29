@@ -1,4 +1,4 @@
-/** The words on screen. A new language is one more file in /locales and one line here. */
+/** The words on screen. A new language is a file in /locales, a line here and one in tracker.py. */
 
 export const LANGUAGES = { en: { name: "English", dir: "ltr" }, he: { name: "עברית", dir: "rtl" } };
 

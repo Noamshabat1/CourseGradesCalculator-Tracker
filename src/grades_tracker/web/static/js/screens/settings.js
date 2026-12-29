@@ -4,7 +4,6 @@ import { Button, Check, FileButton, Icon, Input, Select } from "/js/components/b
 import { LANGUAGES, problemText, t } from "/js/i18n.js";
 
 const THEMES = ["system", "light", "dark"];
-const REPEATED = ["last", "best", "all"];
 
 export function Settings({ app }) {
   const areas = app.state.degree.categories.map(({ id }) => id).join();
@@ -95,7 +94,7 @@ function DegreeForm({ app }) {
 }
 
 function RulesForm({ app }) {
-  const { presets, rules } = app.state;
+  const { presets, repeat_policies: repeated, rules } = app.state;
   const { form, change, footer, box } = useForm(app, rules, api.saveRules);
   const same = (preset) => Object.entries(preset).every(([key, value]) => String(form[key]) === String(value));
   const chosen = Object.keys(presets).find((name) => same(presets[name])) ?? "custom";
@@ -107,7 +106,7 @@ function RulesForm({ app }) {
       <${Input} ...${box("pass_grade")} numeric />
       <${Input} ...${box("worded_fail_grade")} numeric />
     </div>
-    <${Select} ...${box("repeated")} options=${REPEATED.map((name) => [name, t(`repeated_${name}`)])} />
+    <${Select} ...${box("repeated")} options=${repeated.map((name) => [name, t(`repeated_${name}`)])} />
     <${Check} label=${t("failed_counts")} checked=${form.failed_counts} onChange=${(value) => change({ failed_counts: value })} />
     <${Check} label=${t("whole_grades")} checked=${form.whole_grades} onChange=${(value) => change({ whole_grades: value })} />
     ${footer(t("save_rules"), (next) => next.rules)}

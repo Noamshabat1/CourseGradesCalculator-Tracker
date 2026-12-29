@@ -12,7 +12,7 @@ from grades_tracker.core.models import Degree, Part, Result
 from grades_tracker.core.numbers import show
 from grades_tracker.core.parts import Forecast, forecast
 from grades_tracker.core.planning import Goal, Retake, expected_grade, goal, projected
-from grades_tracker.core.rules import PRESETS, Rules, preset_of
+from grades_tracker.core.rules import PRESETS, REPEAT_POLICIES, Rules, preset_of
 from grades_tracker.tracker import Tracker
 
 TARGETS = (Decimal(70), Decimal(80), Decimal(90), Decimal(95))
@@ -29,6 +29,7 @@ def state(tracker: Tracker) -> dict[str, Any]:
         "preferences": tracker.preferences(),
         "rules": {**rules_view(book.rules), "preset": preset_of(book.rules)},
         "presets": {name: rules_view(rules) for name, rules in PRESETS.items()},
+        "repeat_policies": list(REPEAT_POLICIES),
         "degree": degree_view(degree, book),
         "courses": [course_view(standing, book) for standing in book.standings],
         "totals": totals_view(book.totals),

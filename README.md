@@ -52,7 +52,9 @@ The rules it starts with are those of the Hebrew University of Jerusalem, from i
 | "Fail" without a number counts as 54 | 9.1.2.2 |
 | Passes, exemptions and extra courses stay out of the average | 9.2 |
 
-Studying somewhere else? Change the passing grade, how repeated courses count and the rest under **Settings**. This is your own calculation, not an official record, so your university's grade sheet has the last word.
+When you split a course into parts, the grade they add up to is rounded to a whole number. The regulations have no rule for that, so you can turn it off.
+
+Studying somewhere else? Change the passing grade, how repeated courses count, the rounding and the rest under **Settings**. This is your own calculation, not an official record, so your university's grade sheet has the last word.
 
 ## From the command line
 
@@ -93,10 +95,10 @@ Adding to it rarely means changing what's there:
 
 | To add | Do this |
 | --- | --- |
-| Another university | add an entry to `PRESETS` in `core/rules.py` |
-| Another way to count repeated courses | add a function to `REPEAT_POLICIES` in `core/rules.py` |
+| Another university | add an entry to `PRESETS` in `core/rules.py`, and its name as `preset_<name>` in both files in `web/static/locales` |
+| Another way to count repeated courses | add a function to `REPEAT_POLICIES` in `core/rules.py`, and its name as `repeated_<name>` in both files in `web/static/locales` |
 | A column heading that imports should know | add it to `HEADINGS` in `transfer/table_import.py` |
-| A language | add a file in `web/static/locales` and a line in `i18n.js` |
+| A language | add a file in `web/static/locales`, and a line in `LANGUAGES` in both `tracker.py` and `web/static/js/i18n.js` |
 | A question the browser can ask | add a function with `@route` in `web/api.py` |
 
 The server is Python's own, the database is SQLite, and the page uses [Preact](https://preactjs.com) and [htm](https://github.com/developit/htm), which are included. There is no build step.
@@ -110,7 +112,7 @@ python -m playwright install chromium         # once
 python -m pytest -m browser                   # the app in a real browser
 ```
 
-GitHub runs them on Windows, macOS and Linux after every change.
+GitHub runs them on Windows, macOS and Linux for every change to `main` and every pull request.
 
 ## License
 
